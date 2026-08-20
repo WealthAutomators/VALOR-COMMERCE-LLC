@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #1f2937;
-  --primary: #7c3aed;
+  --background: #f5f1ea;
+  --foreground: #202522;
+  --primary: #202522;
   --primary-foreground: #ffffff;
-  --accent: #f59e0b;
+  --secondary: #c7a76c;
+  --secondary-foreground: #202522;
+  --accent: #d96c4f;
   --accent-foreground: #ffffff;
-  --pink: #ec4899;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
-  --border: #e5e7eb;
-  --ring: #7c3aed;
+  --gold: #c7a76c;
+  --muted: #f0ebe3;
+  --muted-foreground: #77746d;
+  --border: #ddd7cc;
+  --ring: #c7a76c;
   --card: #ffffff;
-  --radius: 12px;
+  --radius: 2px;
 }
 
 @theme inline {
@@ -21,23 +23,33 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-pink: var(--pink);
+  --color-gold: var(--gold);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
   --color-card: var(--card);
   --font-sans: var(--font-inter);
-  --radius-lg: 12px;
-  --radius-xl: 12px;
+  --font-serif: var(--font-playfair);
+  --radius-lg: 2px;
+  --radius-xl: 4px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
 }
 
 @keyframes accordion-down {
@@ -50,12 +62,30 @@ body {
   to { height: 0; }
 }
 
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 .animate-accordion-down {
   animation: accordion-down 0.2s ease-out;
 }
 
 .animate-accordion-up {
   animation: accordion-up 0.2s ease-out;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out both;
 }
 
 .prose-store p + p {
@@ -68,4 +98,19 @@ html {
 
 body {
   overflow-x: hidden;
+}
+
+/* Editorial scrollbar for horizontal rails */
+.editorial-rail {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.editorial-rail::-webkit-scrollbar {
+  height: 4px;
+}
+
+.editorial-rail::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
 }

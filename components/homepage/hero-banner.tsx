@@ -4,61 +4,67 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { heroSlides } from "@/data/homepage";
-import { company } from "@/data/company";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { Carousel } from "@/components/ui/carousel";
 
 export function HeroBanner() {
+  const slide = heroSlides[0];
+  const [line1, line2] = slide.headline.split("\n");
+
   return (
-    <section className="relative border-b border-border">
-      <Carousel autoplay showDots showArrows className="w-full">
-        {heroSlides.map((slide) => (
-          <div key={slide.id} className="relative aspect-[16/6] min-h-[480px] w-full md:min-h-[560px] lg:aspect-[16/5]">
-            <Image
-              src={slide.image}
-              alt={slide.headline}
-              fill
-              className="object-cover"
-              priority={slide.id === "1"}
-              sizes="100vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/50 via-primary/30 to-transparent" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(245,158,11,0.12),transparent_55%)]" />
-            <Container className="relative flex h-full items-center">
-              <motion.div
-                className="max-w-xl text-white"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-              >
-                <span className="inline-block rounded-full bg-accent/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
-                  {company.name}
-                </span>
-                <h1 className="mt-3 text-2xl font-bold leading-tight sm:text-3xl md:text-4xl lg:text-[2.75rem]">
-                  {slide.headline}
-                </h1>
-                <p className="mt-2 max-w-md text-sm text-white/85 sm:text-base">{slide.description}</p>
-                <div className="mt-4 flex flex-wrap gap-2.5">
-                  <Button asChild size="default" className="bg-white text-primary hover:bg-accent hover:text-white">
-                    <Link href={slide.ctaLink}>{slide.ctaText}</Link>
-                  </Button>
-                  {slide.secondaryCtaText && slide.secondaryCtaLink && (
-                    <Button
-                      asChild
-                      size="default"
-                      variant="outline"
-                      className="border-white/40 bg-transparent text-white hover:bg-white/15 hover:text-white"
-                    >
-                      <Link href={slide.secondaryCtaLink}>{slide.secondaryCtaText}</Link>
-                    </Button>
-                  )}
-                </div>
-              </motion.div>
-            </Container>
-          </div>
-        ))}
-      </Carousel>
+    <section className="relative overflow-hidden bg-background">
+      <div className="relative min-h-[88vh] w-full lg:min-h-[92vh]">
+        <div className="absolute inset-0 lg:left-[8%] lg:right-0">
+          <Image
+            src={slide.image}
+            alt={slide.headline.replace("\n", " ")}
+            fill
+            className="object-cover"
+            priority
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent lg:via-background/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent" />
+        </div>
+
+        <Container className="relative flex min-h-[88vh] items-end pb-16 pt-28 lg:min-h-[92vh] lg:items-center lg:pb-24 lg:pt-20">
+          <motion.div
+            className="max-w-xl"
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <motion.span
+              className="inline-block text-[11px] font-semibold tracking-[0.35em] text-secondary uppercase"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+            >
+              Valor Edit
+            </motion.span>
+
+            <h1 className="mt-5 font-serif text-5xl leading-[0.95] tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-[5.25rem]">
+              <span className="block">{line1}</span>
+              <span className="block">{line2}</span>
+            </h1>
+
+            <p className="mt-6 max-w-md text-base leading-relaxed text-foreground/75 sm:text-lg">
+              {slide.description}
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <Link href={slide.ctaLink}>{slide.ctaText}</Link>
+              </Button>
+              {slide.secondaryCtaText && slide.secondaryCtaLink && (
+                <Button asChild size="lg" variant="outline">
+                  <Link href={slide.secondaryCtaLink}>{slide.secondaryCtaText}</Link>
+                </Button>
+              )}
+            </div>
+          </motion.div>
+        </Container>
+      </div>
     </section>
   );
 }
