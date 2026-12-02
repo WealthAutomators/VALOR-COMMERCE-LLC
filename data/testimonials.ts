@@ -78,7 +78,7 @@ export const testimonials: Testimonial[] = [
     name: "Nathan B.",
     rating: 5,
     text: "I've had the Woven Raffia Crossbody for about a month and use it every day. Highlights for me: handwoven raffia and adjustable leather strap. Exactly as described.",
-    location: "Grand Prairie, TX",
+    location: "Denver, CO",
     product: "Woven Raffia Crossbody",
   },
 ];
