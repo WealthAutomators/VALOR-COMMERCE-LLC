@@ -31,7 +31,7 @@ export default function AboutPage() {
               something you&apos;ll genuinely enjoy is simpler than ever.
             </p>
             <p className="mt-4">
-              Based in {company.address.city}, {company.address.state}, we carefully curate electronics,
+              We carefully curate electronics,
               home, beauty, travel, wellness and more. Every product is selected for quality, usefulness,
               and the way it fits into real life.
             </p>
